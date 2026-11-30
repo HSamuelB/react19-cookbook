@@ -1,25 +1,37 @@
 
 import { useState } from 'react'
 
-function RecipeForm({ onSubmit }) {
+function RecipeForm({ onSubmit,
+    initialRecipe = null,
+    submitLabel = "Publicar receta" }) {
 
-    const [form, setForm] = useState({
-        title: '',
-        category: 'Desayuno',
-        difficulty: 'Fácil',
-        prepTime: '',
-        servings: '',
-        description: '',
-        ingredients: [
-            { id: crypto.randomUUID(), name: '', quantity: '' }
-        ],
-        steps: [
-            { id: crypto.randomUUID(), text: '' }
-        ],
-        authorName: '',
-        authorBio: '',
-        authorEmail: ''
-    })
+const [form, setForm] = useState(() => ({
+    title: initialRecipe?.title ?? '',
+    category: initialRecipe?.category ?? 'Desayuno',
+    difficulty: initialRecipe?.difficulty ?? 'Fácil',
+    prepTime: initialRecipe?.prepTime ?? '',
+    servings: initialRecipe?.servings ?? '',
+    description: initialRecipe?.description ?? '',
+
+    ingredients: initialRecipe?.ingredients.map(ingredient => ({
+        id: crypto.randomUUID(),
+        name: ingredient.name,
+        quantity: ingredient.quantity
+    })) ?? [
+        { id: crypto.randomUUID(), name: '', quantity: '' }
+    ],
+
+    steps: initialRecipe?.steps.map(step => ({
+        id: crypto.randomUUID(),
+        text: step
+    })) ?? [
+        { id: crypto.randomUUID(), text: '' }
+    ],
+
+    authorName: initialRecipe?.author.name ?? '',
+    authorBio: initialRecipe?.author.bio ?? '',
+    authorEmail: initialRecipe?.author.email ?? ''
+}))
 
         const [submitting, setSubmitting] = useState(false)
         const [error, setError] = useState(null)
@@ -460,7 +472,7 @@ async function handleSubmit(e) {
             disabled={submitting}
             className="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-3 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
         >
-            {submitting ? "Guardando receta..." : "Publicar receta"}
+            {submitting ? "Guardando receta..." : submitLabel}
         </button>
 
         </form>

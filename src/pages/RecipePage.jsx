@@ -22,6 +22,13 @@ function RecipePage() {
                 ← Volver a las recetas
             </Link>
 
+            <Link
+                to={`/edit-recipe/${recipe.id}`}
+                className="inline-flex items-center bg-amber-500 hover:bg-amber-600 text-white font-semibold px-5 py-2 rounded-lg ml-4"
+            >
+                Editar receta
+            </Link>
+
             <section className="bg-green-900 text-white rounded-2xl p-8 mb-6">
 
                 <span className="bg-green-700 px-3 py-1 rounded-full text-sm">

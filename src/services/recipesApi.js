@@ -46,3 +46,20 @@ export async function createRecipe(recipe) {
 
     return await response.json()
 }
+
+export async function updateRecipe(id, recipe) {
+
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(recipe)
+    })
+
+    if (!response.ok) {
+        throw new Error("No se pudo actualizar la receta")
+    }
+
+    return await response.json()
+}
