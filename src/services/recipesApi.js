@@ -91,3 +91,41 @@ export async function updateFavorite(id, favorite) {
 
     return await response.json()
 }
+
+export async function getPaginatedRecipes({
+    page = 1,
+    search = '',
+    category = 'Todas',
+    difficulty = 'Todas',
+    onlyFavorites = false
+} = {}) {
+
+    const params = new URLSearchParams({
+        _page: String(page),
+        _per_page: '6'
+    })
+
+    if (search.trim()) {
+        params.set('title:contains', search.trim())
+    }
+
+    if (category !== 'Todas') {
+        params.set('category', category)
+    }
+
+    if (difficulty !== 'Todas') {
+        params.set('difficulty', difficulty)
+    }
+
+    if (onlyFavorites) {
+        params.set('favorite', 'true')
+    }
+
+    const response = await fetch(`${API_URL}?${params.toString()}`)
+
+    if (!response.ok) {
+        throw new Error("No se pudieron obtener las recetas")
+    }
+
+    return await response.json()
+}
