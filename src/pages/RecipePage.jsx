@@ -1,15 +1,8 @@
 
 import { useLoaderData, Link, useNavigate } from 'react-router'
-import { getRecipe } from '../services/recipesApi'
 import { useState } from 'react'
 import { deleteRecipe } from '../services/recipesApi'
 import { toast } from 'react-toastify'
-
-async function recipeLoader({ params }) {
-
-    return await getRecipe(params.id)
-
-}
 
 function RecipePage() {
 
@@ -200,4 +193,3 @@ function RecipePage() {
 }
 
 export default RecipePage
-export { recipeLoader }
