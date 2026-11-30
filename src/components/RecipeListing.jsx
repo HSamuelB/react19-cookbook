@@ -1,34 +1,35 @@
 import { useState, useEffect } from 'react'
 import { ClipLoader } from 'react-spinners'
 import RecipeCard from './RecipeCard'
+import { getRecipes } from '../services/recipesApi'
 
 function RecipeListing({isHome = false}){
     const [recipes, setRecipes] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
 
-        useEffect(()=>{
-                async function getRecipes() {
+        useEffect(() => {
+
+            async function loadRecipes() {
+
                 try {
-                    const url = isHome ? '/api/recipes?_sort=-createdAt' : '/api/recipes'
-                    const response = await fetch(url)
+                    setLoading(true)
+                    setError(null)
 
-                    if (!response.ok) {
-                        throw new Error("No se pudieron obtener las recetas")
-                    }
+                    const data = await getRecipes(isHome)
 
-                    const data = await response.json()
-
-                    setRecipes(isHome ? data.slice(0,3) : data)
+                    setRecipes(isHome ? data.slice(0, 3) : data)
 
                 } catch (err) {
                     setError(err.message)
-                } finally{
+
+                } finally {
                     setLoading(false)
                 }
             }
 
-            getRecipes()
+            loadRecipes()
+
         }, [isHome])
 
     return (
