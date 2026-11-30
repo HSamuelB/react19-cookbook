@@ -8,7 +8,7 @@ export default defineConfig({
   server:{
     port:3000,
     watch:{
-      ignored: ['**/recipes.json'],
+      ignored: ['**/db.json'],
     },
     proxy:{
       '/api':{

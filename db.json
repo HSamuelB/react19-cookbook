@@ -1,0 +1,344 @@
+{
+  "recipes": [
+    {
+      "id": "1",
+      "title": "Arepas de choclo",
+      "category": "Desayuno",
+      "difficulty": "Fácil",
+      "prepTime": 30,
+      "servings": 4,
+      "description": "Arepas dulces de maíz tierno, doradas en la plancha.",
+      "ingredients": [
+        {
+          "name": "Maíz tierno",
+          "quantity": "3 tazas"
+        },
+        {
+          "name": "Queso campesino",
+          "quantity": "200 g"
+        }
+      ],
+      "steps": [
+        "Licúa el maíz con un poco de leche.",
+        "Mezcla con el queso rallado.",
+        "Dora en plancha 4 minutos por lado."
+      ],
+      "favorite": false,
+      "createdAt": "2026-11-20T10:00:00.000Z",
+      "author": {
+        "name": "Laura Gómez",
+        "bio": "Cocinera casera de Ibagué.",
+        "email": "laura@example.com"
+      }
+    },
+    {
+      "id": "2",
+      "title": "Ratatouille",
+      "category": "Almuerzo",
+      "difficulty": "Fácil",
+      "prepTime": 120,
+      "servings": 6,
+      "description": "Delicioso plato de verduras.",
+      "ingredients": [
+        {
+          "name": "Calabacín",
+          "quantity": "1"
+        },
+        {
+          "name": "Tomate",
+          "quantity": "2"
+        },
+        {
+          "name": "Cebolla",
+          "quantity": "1"
+        },
+        {
+          "name": "Pimentón rojo",
+          "quantity": "2"
+        },
+        {
+          "name": "Dientes de ajo",
+          "quantity": "2"
+        }
+      ],
+      "steps": [
+        "Lava y picate las verduras.",
+        "Humedece el molde con aceite.",
+        "Posiciona las verduras siguiendo un patrón de colores y una espiral.",
+        "Con el horno precalentado mete el ratatouille durante 2 horas",
+        "Disfruta"
+      ],
+      "favorite": true,
+      "createdAt": "2026-11-26T10:52:03.374Z",
+      "author": {
+        "name": "Isaac",
+        "bio": "Cocinero francés con la mayor sazón de Ibagué.",
+        "email": "isaacfrances@gusteaus.com"
+      }
+    },
+    {
+      "id": "3",
+      "title": "Tamal tolimense",
+      "category": "Desayuno",
+      "difficulty": "Difícil",
+      "prepTime": 240,
+      "servings": 10,
+      "description": "El plato insignia de la gastronomía del Tolima: masa de maíz amarillo sazonada con caldo sustancioso, envuelta cuidadosamente en hojas de plátano soasadas y rellena con costilla de cerdo, pollo adobado, arveja seca, arroz, papa y huevo cocido.",
+      "ingredients": [
+        {
+          "name": "Hojas de plátano soasadas",
+          "quantity": "20 unidades"
+        },
+        {
+          "name": "Harina de maíz amarillo",
+          "quantity": "500 g"
+        },
+        {
+          "name": "Costilla de cerdo y pollo",
+          "quantity": "1 kg"
+        },
+        {
+          "name": "Arveja amarilla seca",
+          "quantity": "250 g"
+        },
+        {
+          "name": "Huevo cocido",
+          "quantity": "5 unidades"
+        }
+      ],
+      "steps": [
+        "Adoba las carnes desde la noche anterior con ajo, cebolla, comino y color.",
+        "Prepara una masa suave mezclando la harina de maíz con caldo de pollo.",
+        "Arma los tamales sobre las hojas de plátano colocando masa, arroz, arveja, carnes, papa y huevo.",
+        "Amarra firmemente y cocina al vapor durante 3 horas."
+      ],
+      "favorite": true,
+      "createdAt": "2026-11-27T08:15:00.000Z",
+      "author": {
+        "name": "Doña Martha",
+        "bio": "Especialista en gastronomía típica del Tolima.",
+        "email": "martha.tolima@example.com"
+      }
+    },
+    {
+      "id": "4",
+      "title": "Pasta carbonara auténtica",
+      "category": "Cena",
+      "difficulty": "Media",
+      "prepTime": 25,
+      "servings": 2,
+      "description": "Receta clásica romana preparada sin crema de leche, logrando una salsa sedosa y llena de sabor gracias a la emulsión de yemas de huevo frescas, queso pecorino rallado, pimienta negra recién molida y trozos crocantes de guanciale dorado.",
+      "ingredients": [
+        {
+          "name": "Espaguetis",
+          "quantity": "250 g"
+        },
+        {
+          "name": "Guanciale o tocineta ahumada",
+          "quantity": "120 g"
+        },
+        {
+          "name": "Yemas de huevo",
+          "quantity": "3 unidades"
+        },
+        {
+          "name": "Queso pecorino o parmesano rallado",
+          "quantity": "80 g"
+        },
+        {
+          "name": "Pimienta negra recién molida",
+          "quantity": "1 cucharadita"
+        }
+      ],
+      "steps": [
+        "Cocina la pasta en agua hirviendo con sal hasta que esté al dente.",
+        "Dora el guanciale en un sartén a fuego medio hasta que suelte su grasa y quede crocante.",
+        "Bate las yemas con el queso rallado y abundante pimienta negra.",
+        "Mezcla la pasta caliente con el guanciale fuera del fuego y añade la crema de huevo con un chorrito del agua de cocción."
+      ],
+      "favorite": false,
+      "createdAt": "2026-11-27T19:30:00.000Z",
+      "author": {
+        "name": "Mateo Rossi",
+        "bio": "Aficionado a la cocina italiana rápida.",
+        "email": "mateo.rossi@example.com"
+      }
+    },
+    {
+      "id": "5",
+      "title": "Arroz con leche cremoso",
+      "category": "Postre",
+      "difficulty": "Fácil",
+      "prepTime": 45,
+      "servings": 6,
+      "description": "Postre tradicional cocinado a fuego lento con astillas de canela aromática, leche entera y un toque generoso de leche condensada hasta alcanzar una textura suave y envolvente, coronado con uvas pasas dulces y canela en polvo.",
+      "ingredients": [
+        {
+          "name": "Arroz blanco",
+          "quantity": "1 taza"
+        },
+        {
+          "name": "Leche entera",
+          "quantity": "1 litro"
+        },
+        {
+          "name": "Leche condensada",
+          "quantity": "200 g"
+        },
+        {
+          "name": "Astillas de canela",
+          "quantity": "2 unidades"
+        },
+        {
+          "name": "Uvas pasas",
+          "quantity": "50 g"
+        }
+      ],
+      "steps": [
+        "Cocina el arroz en dos tazas de agua con las astillas de canela hasta que el agua se evapore.",
+        "Agrega la leche entera y cocina a fuego bajo revolviendo constantemente durante 20 minutos.",
+        "Incorpora la leche condensada y las uvas pasas, mezclando hasta obtener una textura cremosa.",
+        "Sirve tibio o frío con canela en polvo por encima."
+      ],
+      "favorite": true,
+      "createdAt": "2026-11-28T15:10:00.000Z",
+      "author": {
+        "name": "Camila Vargas",
+        "bio": "Repostería casera sin complicaciones.",
+        "email": "camila.dulce@example.com"
+      }
+    },
+    {
+      "id": "6",
+      "title": "Pechuga a la plancha con ensalada fresca",
+      "category": "Almuerzo",
+      "difficulty": "Fácil",
+      "prepTime": 20,
+      "servings": 2,
+      "description": "Plato ligero y alto en proteína ideal para el almuerzo.",
+      "ingredients": [
+        {
+          "name": "Pechuga de pollo",
+          "quantity": "400 g"
+        },
+        {
+          "name": "Aguacate",
+          "quantity": "1 unidad"
+        },
+        {
+          "name": "Tomates cherry",
+          "quantity": "150 g"
+        },
+        {
+          "name": "Lechuga crespa",
+          "quantity": "1 taza"
+        },
+        {
+          "name": "Aceite de oliva y limón",
+          "quantity": "Al gusto"
+        }
+      ],
+      "steps": [
+        "Sazona las pechugas con sal, pimienta, ajo en polvo y unas gotas de limón.",
+        "Ásalas en una plancha caliente 5 minutos por cada lado hasta que estén doradas y jugosas.",
+        "Corta la lechuga, los tomates por la mitad y el aguacate en cubos.",
+        "Sirve el pollo acompañado de la ensalada aderezada con aceite de oliva."
+      ],
+      "favorite": false,
+      "createdAt": "2026-11-28T13:00:00.000Z",
+      "author": {
+        "name": "Andrés Restrepo",
+        "bio": "Comida saludable y práctica.",
+        "email": "andres.fit@example.com"
+      }
+    },
+    {
+      "id": "7",
+      "title": "Lasaña de carne boloñesa",
+      "category": "Almuerzo",
+      "difficulty": "Media",
+      "prepTime": 75,
+      "servings": 6,
+      "description": "Capas generosas de pasta horneada intercaladas con una salsa boloñesa de carne de res cocinada a fuego lento, cremosa salsa bechamel casera y una capa superior de queso mozzarella gratinado y dorado al horno.",
+      "ingredients": [
+        {
+          "name": "Láminas de lasaña precocidas",
+          "quantity": "12 unidades"
+        },
+        {
+          "name": "Carne molida de res",
+          "quantity": "500 g"
+        },
+        {
+          "name": "Pasta de tomate",
+          "quantity": "400 g"
+        },
+        {
+          "name": "Queso mozzarella rallado",
+          "quantity": "300 g"
+        },
+        {
+          "name": "Salsa bechamel",
+          "quantity": "2 tazas"
+        }
+      ],
+      "steps": [
+        "Sofríe cebolla y ajo, agrega la carne molida y cocina hasta dorar; añade la pasta de tomate y deja reducir 15 minutos.",
+        "En una refractaria coloca una base de salsa, luego láminas de pasta, carne, bechamel y queso.",
+        "Repite las capas hasta llenar el molde terminando con abundante queso mozzarella.",
+        "Hornea a 180 °C durante 30 minutos hasta que gratine."
+      ],
+      "favorite": true,
+      "createdAt": "2026-11-29T12:20:00.000Z",
+      "author": {
+        "name": "Isaac",
+        "bio": "Cocinero francés con la mayor sazón de Ibagué.",
+        "email": "isaacfrances@gusteaus.com"
+      }
+    },
+    {
+      "id": "8",
+      "title": "Tacos de carne desmechada",
+      "category": "Cena",
+      "difficulty": "Media",
+      "prepTime": 50,
+      "servings": 4,
+      "description": "Tortillas de maíz calientes rellenas con falda de res tierna y jugosa desmechada en su propio caldo, acompañadas de pico de gallo fresco con cilantro, cebolla roja y un toque cítrico de limón.",
+      "ingredients": [
+        {
+          "name": "Falda de res cocida y desmechada",
+          "quantity": "400 g"
+        },
+        {
+          "name": "Tortillas de maíz",
+          "quantity": "8 unidades"
+        },
+        {
+          "name": "Tomate chonto picado",
+          "quantity": "2 unidades"
+        },
+        {
+          "name": "Cebolla roja y cilantro",
+          "quantity": "Al gusto"
+        },
+        {
+          "name": "Limón",
+          "quantity": "2 unidades"
+        }
+      ],
+      "steps": [
+        "Saltea la carne desmechada con un poco de caldo, comino y pimentón picado para darle sabor.",
+        "Mezcla el tomate, la cebolla roja, el cilantro y el jugo de limón para hacer el pico de gallo.",
+        "Calienta las tortillas en un comal o sartén seco por ambos lados.",
+        "Rellena cada tortilla con la carne y corona con el pico de gallo."
+      ],
+      "favorite": false,
+      "createdAt": "2026-11-29T18:45:00.000Z",
+      "author": {
+        "name": "Sofía Mendoza",
+        "bio": "Amante de los sabores picantes y callejeros.",
+        "email": "sofia.tacos@example.com"
+      }
+    }
+  ]
+}
