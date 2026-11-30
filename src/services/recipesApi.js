@@ -19,6 +19,10 @@ export async function getRecipe(id) {
 
     const response = await fetch(`${API_URL}/${id}`)
 
+    if (response.status === 404) {
+        throw new Error("La receta que buscas no existe")
+    }
+
     if (!response.ok) {
         throw new Error("No se pudo obtener la receta")
     }
