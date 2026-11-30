@@ -4,7 +4,7 @@ import RecipeCard from './RecipeCard'
 import { getRecipes } from '../services/recipesApi'
 import RecipeFilters from './RecipeFilters'
 
-function RecipeListing({isHome = false}){
+function RecipeListing({isHome = false, onlyFavorites=false}){
     const [recipes, setRecipes] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
@@ -48,8 +48,29 @@ function RecipeListing({isHome = false}){
         const matchesDifficulty =
             difficulty === 'Todas' || recipe.difficulty === difficulty
 
-        return matchesTitle && matchesCategory && matchesDifficulty
+        const matchesFavorite = !onlyFavorites || recipe.favorite === true
+
+        return matchesTitle
+            && matchesCategory
+            && matchesDifficulty
+            && matchesFavorite
     })
+
+
+    function handleFavoriteChange(updatedRecipe) {
+
+        setRecipes(previous =>
+            previous.map(recipe =>
+                recipe.id === updatedRecipe.id
+                    ? updatedRecipe
+                    : recipe
+            )
+        )
+    }
+
+    const totalRecipes = onlyFavorites
+    ? recipes.filter(recipe => recipe.favorite).length
+    : recipes.length
 
     return (
     <>
@@ -68,7 +89,7 @@ function RecipeListing({isHome = false}){
 
     {!isHome && !loading && !error && (
         <p className="text-sm text-gray-500 mb-4">
-            Mostrando {filteredRecipes.length} de {recipes.length} recetas
+            Mostrando {filteredRecipes.length} de {totalRecipes} recetas
         </p>
     )}
 
@@ -88,6 +109,8 @@ function RecipeListing({isHome = false}){
         <p className="rounded-xl border border-dashed border-slate-300 bg-white text-slate-600 text-center p-10">
             {recipes.length === 0
                 ? "Todavía no hay recetas publicadas"
+                : onlyFavorites && !recipes.some(recipe => recipe.favorite)
+                ? "Todavía no tienes recetas favoritas"
                 : "No se encontraron recetas con estos filtros"}
         </p>
     )}
@@ -102,6 +125,8 @@ function RecipeListing({isHome = false}){
                     prepTime={recipe.prepTime}
                     difficulty={recipe.difficulty}
                     description={recipe.description}
+                    favorite={recipe.favorite}
+                    onFavoriteChange={handleFavoriteChange}
                 />
             )
         })}

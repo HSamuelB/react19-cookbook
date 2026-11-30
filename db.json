@@ -68,7 +68,7 @@
         "Con el horno precalentado mete el ratatouille durante 2 horas",
         "Disfruta"
       ],
-      "favorite": true,
+      "favorite": false,
       "createdAt": "2026-11-26T10:52:03.374Z",
       "author": {
         "name": "Isaac",

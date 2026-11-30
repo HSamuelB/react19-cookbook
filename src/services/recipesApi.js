@@ -74,3 +74,20 @@ export async function deleteRecipe(id) {
         throw new Error("No se pudo eliminar la receta")
     }
 }
+
+export async function updateFavorite(id, favorite) {
+
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ favorite })
+    })
+
+    if (!response.ok) {
+        throw new Error("No se pudo actualizar el favorito")
+    }
+
+    return await response.json()
+}

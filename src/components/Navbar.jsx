@@ -13,6 +13,11 @@ function Navbar() {
         isActive ? "bg-green-700 text-white px-4 py-2 rounded-lg" : "text-green-100 hover:bg-green-800 px-4 py-2 rounded-lg transition-colors"}>
          Recetas
         </NavLink>
+
+        <NavLink to="/favorites" className={({isActive}) => 
+        isActive ? "bg-green-700 text-white px-4 py-2 rounded-lg" : "text-green-100 hover:bg-green-800 px-4 py-2 rounded-lg transition-colors"}>
+         Favoritos
+        </NavLink>
       
       
     </nav>

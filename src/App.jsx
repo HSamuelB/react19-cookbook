@@ -7,6 +7,7 @@ import AddRecipePage from './pages/AddRecipePage'
 import NotFoundPage from './pages/NotFoundPage'
 import ErrorPage from './pages/ErrorPage'
 import EditRecipePage from './pages/EditRecipePage'
+import FavoritesPage from './pages/FavoritesPage'
 
 
   const router = createBrowserRouter([
@@ -37,6 +38,10 @@ import EditRecipePage from './pages/EditRecipePage'
             element: <EditRecipePage />,
             loader: recipeLoader,
             errorElement: <ErrorPage />
+        },
+        {
+            path: 'favorites',
+            element: <FavoritesPage />
         },
         {
           path: '*',
