@@ -1,6 +1,9 @@
 
-import { useLoaderData, Link } from 'react-router'
+import { useLoaderData, Link, useNavigate } from 'react-router'
 import { getRecipe } from '../services/recipesApi'
+import { useState } from 'react'
+import { deleteRecipe } from '../services/recipesApi'
+import { toast } from 'react-toastify'
 
 async function recipeLoader({ params }) {
 
@@ -11,6 +14,40 @@ async function recipeLoader({ params }) {
 function RecipePage() {
 
     const recipe = useLoaderData()
+
+    const navigate = useNavigate()
+    const [deleting, setDeleting] = useState(false)
+    const [deleteError, setDeleteError] = useState(null)
+
+    async function handleDelete() {
+
+        const confirmed = window.confirm(
+            `¿Estás seguro de eliminar "${recipe.title}"?`
+        )
+
+        if (!confirmed) return
+
+        setDeleting(true)
+        setDeleteError(null)
+
+        try {
+
+            await deleteRecipe(recipe.id)
+
+            toast.success("Receta eliminada correctamente")
+
+            navigate('/recipes')
+
+        } catch (err) {
+
+            setDeleteError(err.message)
+
+        } finally {
+
+            setDeleting(false)
+
+        }
+    }
 
     return (
         <main className="max-w-6xl mx-auto px-4 py-8">
@@ -28,6 +65,21 @@ function RecipePage() {
             >
                 Editar receta
             </Link>
+
+            <button
+                type="button"
+                onClick={handleDelete}
+                disabled={deleting}
+                className="inline-flex items-center bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2 rounded-lg ml-2 disabled:opacity-50"
+            >
+                {deleting ? "Eliminando..." : "Eliminar receta"}
+            </button>
+
+            {deleteError && (
+                <p role="alert" className="bg-red-50 text-red-700 p-4 rounded-lg mt-4">
+                    {deleteError}
+                </p>
+            )}
 
             <section className="bg-green-900 text-white rounded-2xl p-8 mb-6">
 

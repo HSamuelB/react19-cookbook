@@ -63,3 +63,14 @@ export async function updateRecipe(id, recipe) {
 
     return await response.json()
 }
+
+export async function deleteRecipe(id) {
+
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: 'DELETE'
+    })
+
+    if (!response.ok) {
+        throw new Error("No se pudo eliminar la receta")
+    }
+}

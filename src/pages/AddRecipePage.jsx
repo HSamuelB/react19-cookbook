@@ -1,6 +1,7 @@
 import RecipeForm from '../components/RecipeForm'
 import { Link, useNavigate } from 'react-router'
 import { createRecipe } from '../services/recipesApi'
+import { toast } from 'react-toastify'
 
 function AddRecipePage() {
 
@@ -15,6 +16,8 @@ function AddRecipePage() {
         }
 
         const savedRecipe = await createRecipe(newRecipe)
+
+        toast.success("Receta publicada correctamente")
 
         navigate(`/recipes/${savedRecipe.id}`)
     }

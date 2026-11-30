@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 
 function RecipeForm({ onSubmit,
     initialRecipe = null,
@@ -168,6 +169,7 @@ async function handleSubmit(e) {
     } catch (err) {
 
         setError(err.message)
+        toast.error(err.message)
 
     } finally {
 

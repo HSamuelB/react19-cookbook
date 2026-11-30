@@ -1,6 +1,7 @@
 import RecipeForm from '../components/RecipeForm'
 import { Link, useLoaderData, useNavigate } from 'react-router'
 import { updateRecipe } from '../services/recipesApi'
+import { toast } from 'react-toastify'
 
 function EditRecipePage() {
 
@@ -15,6 +16,8 @@ function EditRecipePage() {
         }
 
         await updateRecipe(recipe.id, updatedRecipe)
+
+        toast.success("Receta actualizada correctamente")
 
         navigate(`/recipes/${recipe.id}`)
     }
