@@ -29,3 +29,20 @@ export async function getRecipe(id) {
 
     return await response.json()
 }
+
+export async function createRecipe(recipe) {
+
+    const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(recipe)
+    })
+
+    if (!response.ok) {
+        throw new Error("No se pudo crear la receta")
+    }
+
+    return await response.json()
+}

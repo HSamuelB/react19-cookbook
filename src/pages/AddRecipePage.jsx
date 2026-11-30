@@ -1,7 +1,23 @@
 import RecipeForm from '../components/RecipeForm'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
+import { createRecipe } from '../services/recipesApi'
 
 function AddRecipePage() {
+
+    const navigate = useNavigate()
+
+    async function handleCreate(recipe) {
+
+        const newRecipe = {
+            ...recipe,
+            favorite: false,
+            createdAt: new Date().toISOString()
+        }
+
+        const savedRecipe = await createRecipe(newRecipe)
+
+        navigate(`/recipes/${savedRecipe.id}`)
+    }
 
     return (
         <main className="max-w-4xl mx-auto px-4 py-8">
@@ -21,7 +37,7 @@ function AddRecipePage() {
                 Comparte tus conocimientos y tus mejores preparaciones.
             </p>
 
-            <RecipeForm />
+            <RecipeForm onSubmit={handleCreate} />
 
         </main>
     )
